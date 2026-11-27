@@ -1,0 +1,31 @@
+{
+ "title": "District-level spatiotemporal study of hearing impairment at Korea's age-66 national screening, 2011-2017 - analysis code",
+ "upload_type": "software",
+ "version": "1.0.0",
+ "license": "MIT",
+ "access_right": "open",
+ "creators": [
+  {
+   "name": "Kim, Seongdae",
+   "affiliation": "Hongik University",
+   "orcid": "0000-0002-1525-0091"
+  }
+ ],
+ "description": "Code-only archive of a district-level analysis of hearing impairment results among 66-year-old participants of Korea's National Screening Program for Transitional Ages across 229 districts, 2011-2017 (Bayesian spatiotemporal models in R-INLA). No data are included.",
+ "keywords": [
+  "hearing impairment",
+  "hearing screening",
+  "older adults",
+  "deprivation",
+  "spatiotemporal",
+  "INLA",
+  "Korea"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/Seongdae-Kim-Hongik/korea-age66-hearing-screening-districts/tree/v1.0.0",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  }
+ ]
+}

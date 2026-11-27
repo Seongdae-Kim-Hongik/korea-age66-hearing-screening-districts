@@ -1,0 +1,11 @@
+# Python 3.9 packages used by the analysis scripts (versions of the original run)
+pandas==2.3.3
+numpy==2.0.2
+scipy
+statsmodels
+pyarrow
+geopandas==1.0.*
+pymannkendall
+matplotlib
+tabulate
+# R 4.6.0 packages (install in R): INLA 25.10.19, sf 1.1.1, spdep 1.4.2, jsonlite, Matrix, ggplot2, dplyr

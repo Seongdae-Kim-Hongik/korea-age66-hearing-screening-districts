@@ -1,0 +1,287 @@
+{
+ "tag": "HEAR",
+ "outcome_column": "ext__hear_cases",
+ "outcome_label_en": "66-year-old participants of the National Screening Program for Transitional Ages judged as hearing impairment (NHIS health screening statistics DT_35007_N031, annual)",
+ "disease_en": "Hearing impairment at age 66 on national life-transition screening",
+ "disease_ko": "만 66세 생애전환기 건강진단 청력저하",
+ "pathway": "hearing-epidemiology set: occupational noise proxies (factory land share, farm household population share), cardiometabolic risk (diabetes and hypertension diagnosis, smoking, high-risk drinking), socioeconomic position (university education, public assistance), detection and access (clinics), walking as one factor among several",
+ "selection_basis": "Outcome selected by spatial screening criteria fixed before results (adjusted Moran's I >= 0.25, permutation p < 0.001, urban-rural R2 < 0.40, BYM2 mixing >= 0.5, persistence >= 0.5, maximum overlap with other outcomes <= 0.8)",
+ "offset": "ext__hear_tested",
+ "exclude_years": [],
+ "forced": [
+  "ext__urban_population_share",
+  "ext__physicians_per_1000",
+  "ext__sex_ratio",
+  "ext__fiscal_independence",
+  "ext__pop80_share",
+  "ext__moderate_pa_rate",
+  "ext__public_sport_fac_per100k",
+  "ext__village_sport_fac_per100k"
+ ],
+ "negative_controls": [
+  "ext__hit_and_run_rate",
+  "ext__traffic_culture_index",
+  "ext__fires_per_10000"
+ ],
+ "offset_E_column": "E_std",
+ "offset_E_file": "HEAR_Estd3.csv",
+ "offset_E_label": "sex-standardised expected hearing-impairment results among 66-year-old life-transition health screening participants who took the hearing test (national sex-specific annual rates x district examinees by sex), 2011-2017",
+ "graph": "Principal adjacency graph in INLA graph format, read from the ST_GRAPH environment variable (229 districts, 593 edges, boundary-file order)",
+ "population_override": [
+  {
+   "year": 2023,
+   "fbd_region": "경상남도창원시",
+   "population": 1009038,
+   "source": "KOSIS DT_1YL20651E, 2023 total for the integrated Changwon city"
+  }
+ ],
+ "sensitivity_only_extra": [
+  "ext__living_alone_elderly",
+  "ext__care_institutions_per100k",
+  "ext__obesity_rate",
+  "ext__screening_uptake",
+  "ext__medical_aid1_per100k"
+ ],
+ "version": "std3 hearing-epidemiology set (occupational noise proxies, cardiometabolic risk, socioeconomic position, detection and access, walking), 2011-2017",
+ "fixed_on": "hashed (SHA-256) and recorded in the analysis log before the covariate models were fitted",
+ "sets": {
+  "S1_narrative_full": [
+   "ext__factory_land_share",
+   "ext__farm_population_share",
+   "ext__diabetes_dx_rate",
+   "ext__hypertension_dx_rate",
+   "ext__smoking_rate",
+   "ext__high_risk_drinking",
+   "ext__tertiary_educated_share",
+   "ext__basic_livelihood_rate",
+   "ext__clinics_per100k",
+   "ext__walking_rate"
+  ],
+  "S2_core": [
+   "ext__factory_land_share",
+   "ext__diabetes_dx_rate",
+   "ext__smoking_rate",
+   "ext__tertiary_educated_share",
+   "ext__basic_livelihood_rate"
+  ],
+  "S3_noise_occupation": [
+   "ext__factory_land_share",
+   "ext__farm_population_share"
+  ],
+  "S4_cardiometabolic": [
+   "ext__diabetes_dx_rate",
+   "ext__hypertension_dx_rate",
+   "ext__smoking_rate",
+   "ext__high_risk_drinking"
+  ],
+  "S5_socioeconomic_access": [
+   "ext__tertiary_educated_share",
+   "ext__basic_livelihood_rate",
+   "ext__clinics_per100k"
+  ],
+  "S6_noise_cardiometabolic": [
+   "ext__factory_land_share",
+   "ext__farm_population_share",
+   "ext__diabetes_dx_rate",
+   "ext__hypertension_dx_rate",
+   "ext__smoking_rate"
+  ]
+ },
+ "transform": {
+  "ext__urban_population_share": "none",
+  "ext__physicians_per_1000": "none",
+  "ext__sex_ratio": "none",
+  "ext__fiscal_independence": "none",
+  "ext__pop80_share": "none",
+  "ext__hit_and_run_rate": "none",
+  "ext__traffic_culture_index": "none",
+  "ext__fires_per_10000": "none",
+  "ext__living_alone_elderly": "none",
+  "ext__care_institutions_per100k": "none",
+  "ext__obesity_rate": "none",
+  "ext__screening_uptake": "none",
+  "ext__medical_aid1_per100k": "none",
+  "ext__moderate_pa_rate": "none",
+  "ext__public_sport_fac_per100k": "none",
+  "ext__village_sport_fac_per100k": "none",
+  "ext__factory_land_share": "none",
+  "ext__farm_population_share": "none",
+  "ext__diabetes_dx_rate": "none",
+  "ext__hypertension_dx_rate": "none",
+  "ext__smoking_rate": "none",
+  "ext__high_risk_drinking": "none",
+  "ext__tertiary_educated_share": "none",
+  "ext__basic_livelihood_rate": "none",
+  "ext__clinics_per100k": "none",
+  "ext__walking_rate": "none"
+ },
+ "expected_direction": {
+  "ext__factory_land_share": "+ (factory land share: proxy of manufacturing noise exposure, cumulative noise-induced hearing loss; alternative 0 = exposure ends at retirement before age 66)",
+  "ext__farm_population_share": "+ (farm household population share: farm machinery and livestock noise, rural older labour; alternative - = different screening test conditions in rural areas; two-sided interpretation fixed)",
+  "ext__diabetes_dx_rate": "+ (Community Health Survey physician-diagnosed diabetes: microvascular damage and cochlear dysfunction)",
+  "ext__hypertension_dx_rate": "+ (Community Health Survey physician-diagnosed hypertension: vascular cochlear ischaemia)",
+  "ext__smoking_rate": "+ (current smoking: higher risk of high-frequency hearing loss)",
+  "ext__high_risk_drinking": "+ (high-risk drinking: mixed evidence (moderate drinking protective, heavy drinking harmful); two-sided interpretation fixed, default +)",
+  "ext__tertiary_educated_share": "- (university-educated share: socioeconomic advantage, fewer noisy occupations; alternative + = awareness of mild hearing loss and test response)",
+  "ext__basic_livelihood_rate": "+ (public assistance recipient rate: deprivation, noisy occupations, multimorbidity; alternative - = different screening measurement and response in deprived districts; two-sided)",
+  "ext__clinics_per100k": "+ (clinics per 100 000: primary care access including otolaryngology, recognition and detection; alternative - = earlier management, less progression)",
+  "ext__walking_rate": "- (walking practice: protection through cardiovascular health, one factor among several)"
+ },
+ "evidence": {
+  "ext__factory_land_share": "direction and mechanism fixed before fitting; literature references are given in the article",
+  "ext__farm_population_share": "direction and mechanism fixed before fitting; literature references are given in the article",
+  "ext__diabetes_dx_rate": "direction and mechanism fixed before fitting; literature references are given in the article",
+  "ext__hypertension_dx_rate": "direction and mechanism fixed before fitting; literature references are given in the article",
+  "ext__smoking_rate": "direction and mechanism fixed before fitting; literature references are given in the article",
+  "ext__high_risk_drinking": "direction and mechanism fixed before fitting; literature references are given in the article",
+  "ext__tertiary_educated_share": "direction and mechanism fixed before fitting; literature references are given in the article",
+  "ext__basic_livelihood_rate": "direction and mechanism fixed before fitting; literature references are given in the article",
+  "ext__clinics_per100k": "direction and mechanism fixed before fitting; literature references are given in the article",
+  "ext__walking_rate": "direction and mechanism fixed before fitting; literature references are given in the article"
+ },
+ "rules": {
+  "likelihood": "Poisson or negative binomial, whichever forced-adjustment-only model has the lower WAIC",
+  "set_choice": "Lowest WAIC; within 4 WAIC points, the set with fewer variables",
+  "credible": "95% CrI excludes 1",
+  "vif_drop": 10,
+  "vif_action": "drop",
+  "multiverse_specs": 200,
+  "main_model_note": "Principal model = S1_narrative_full (10 hypothesised characteristics + 5 fixed adjustments); the set is not changed after fitting; candidates with VIF > 10 are removed by 80 (vif_action drop); the chain stops if a fixed adjustment keeps VIF > 10.",
+  "years": [
+   2011,
+   2017
+  ],
+  "windows": {
+   "W1_2011-13": [
+    2011,
+    2013
+   ],
+   "W2_2014-15": [
+    2014,
+    2015
+   ],
+   "W3_2016-17": [
+    2016,
+    2017
+   ]
+  },
+  "covid_post_from": 2020,
+  "windows_note": "Three periods fixed before results were seen (2011-13, 2014-15, 2016-17). covid_post_from lies outside the window (2020), so the COVID-19 split (S5) is recorded as not applicable."
+ },
+ "note": "HEAR = 66-year-old participants of the National Screening Program for Transitional Ages judged as hearing impairment on the first-stage hearing test / hearing test examinees. District tables end in 2017 because the age-66 programme moved into the general health screening in 2018.",
+ "extra_columns": {
+  "ext__hear_cases": [
+   "EXT_canonical_pool_HEAR.csv",
+   "hear_cases"
+  ],
+  "ext__hear_tested": [
+   "EXT_canonical_pool_HEAR.csv",
+   "hear_tested"
+  ],
+  "ext__urban_population_share": [
+   "EXT_canonical_pool_HEAR.csv",
+   "urban_population_share"
+  ],
+  "ext__physicians_per_1000": [
+   "EXT_canonical_pool_HEAR.csv",
+   "physicians_per_1000"
+  ],
+  "ext__sex_ratio": [
+   "EXT_canonical_pool_HEAR.csv",
+   "sex_ratio"
+  ],
+  "ext__fiscal_independence": [
+   "EXT_canonical_pool_HEAR.csv",
+   "fiscal_independence"
+  ],
+  "ext__pop80_share": [
+   "EXT_canonical_pool_HEAR.csv",
+   "pop80_share"
+  ],
+  "ext__hit_and_run_rate": [
+   "EXT_canonical_pool_HEAR.csv",
+   "hit_and_run_rate"
+  ],
+  "ext__traffic_culture_index": [
+   "EXT_canonical_pool_HEAR.csv",
+   "traffic_culture_index"
+  ],
+  "ext__fires_per_10000": [
+   "EXT_canonical_pool_HEAR.csv",
+   "fires_per_10000"
+  ],
+  "ext__living_alone_elderly": [
+   "EXT_canonical_pool_HEAR.csv",
+   "living_alone_elderly"
+  ],
+  "ext__care_institutions_per100k": [
+   "EXT_canonical_pool_HEAR.csv",
+   "care_institutions_per100k"
+  ],
+  "ext__obesity_rate": [
+   "EXT_canonical_pool_HEAR.csv",
+   "obesity_rate"
+  ],
+  "ext__screening_uptake": [
+   "EXT_canonical_pool_HEAR.csv",
+   "screening_uptake"
+  ],
+  "ext__medical_aid1_per100k": [
+   "EXT_canonical_pool_HEAR.csv",
+   "medical_aid1_per100k"
+  ],
+  "ext__moderate_pa_rate": [
+   "EXT_canonical_pool_HEAR.csv",
+   "moderate_pa_rate"
+  ],
+  "ext__public_sport_fac_per100k": [
+   "EXT_canonical_pool_HEAR.csv",
+   "public_sport_fac_per100k"
+  ],
+  "ext__village_sport_fac_per100k": [
+   "EXT_canonical_pool_HEAR.csv",
+   "village_sport_fac_per100k"
+  ],
+  "ext__factory_land_share": [
+   "EXT_canonical_pool_HEAR.csv",
+   "factory_land_share"
+  ],
+  "ext__farm_population_share": [
+   "EXT_canonical_pool_HEAR.csv",
+   "farm_population_share"
+  ],
+  "ext__diabetes_dx_rate": [
+   "EXT_canonical_pool_HEAR.csv",
+   "diabetes_dx_rate"
+  ],
+  "ext__hypertension_dx_rate": [
+   "EXT_canonical_pool_HEAR.csv",
+   "hypertension_dx_rate"
+  ],
+  "ext__smoking_rate": [
+   "EXT_canonical_pool_HEAR.csv",
+   "smoking_rate"
+  ],
+  "ext__high_risk_drinking": [
+   "EXT_canonical_pool_HEAR.csv",
+   "high_risk_drinking"
+  ],
+  "ext__tertiary_educated_share": [
+   "EXT_canonical_pool_HEAR.csv",
+   "tertiary_educated_share"
+  ],
+  "ext__basic_livelihood_rate": [
+   "EXT_canonical_pool_HEAR.csv",
+   "basic_livelihood_rate"
+  ],
+  "ext__clinics_per100k": [
+   "EXT_canonical_pool_HEAR.csv",
+   "clinics_per100k"
+  ],
+  "ext__walking_rate": [
+   "EXT_canonical_pool_HEAR.csv",
+   "walking_rate"
+  ]
+ },
+ "sens_note": "sensitivity: three sports indicators (moderate physical activity, public and village sports facilities) added as fixed adjustments"
+}

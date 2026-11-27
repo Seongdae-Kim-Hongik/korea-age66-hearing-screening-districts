@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+type: software
+title: "District-level spatiotemporal study of hearing impairment at Korea's age-66 national screening, 2011-2017 - analysis code"
+authors:
+  - family-names: Kim
+    given-names: Seongdae
+    affiliation: Hongik University
+    orcid: "https://orcid.org/0000-0002-1525-0091"
+version: "1.0.0"
+date-released: 2026-11-27
+license: MIT
+repository-code: "https://github.com/Seongdae-Kim-Hongik/korea-age66-hearing-screening-districts"
+doi: "10.5281/zenodo.24575601"
